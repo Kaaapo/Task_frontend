@@ -4,7 +4,7 @@ add_header X-Content-Type-Options "nosniff" always;
 add_header X-Frame-Options "DENY" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
-# Solo cuenta cuando la página llega por HTTPS (Traefik en Dokploy): el navegador ya no intenta HTTP
+# Solo cuenta cuando la página llega por HTTPS (por ejemplo, desde el proxy inverso): el navegador ya no intenta HTTP
 add_header Strict-Transport-Security "max-age=31536000" always;
 # Content-Security-Policy: el navegador solo ejecuta scripts de la propia app (ninguno en línea ni de otro sitio), solo
 # se conecta a la API (misma dirección) y a R2 (subidas y archivos con URL firmada), y solo muestra imágenes de la app,

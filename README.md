@@ -1,11 +1,10 @@
 # TaskFlow — Frontend
 
 SPA de **TaskFlow**, una aplicación de gestión de proyectos ágiles hecha a la medida de equipos de pasantías (al
-estilo de Plane o Jira, sin copiar código de ninguno). Proyecto de prácticas universitarias.
+estilo de Plane o Jira, sin copiar código de ninguno). Proyecto personal.
 
-- Consume la API de [`Task_backend`](https://github.com/Server-IA/Task_backend). Su README explica la API, la
-  seguridad, GitHub, las importaciones y el despliegue.
-- En producción corre en **https://dev.inmero.co/taskflow**.
+- Consume la API de [`Task_backend`](https://github.com/Kaaapo/Task_backend). Su README explica la API, la
+  seguridad, GitHub, las importaciones y Docker.
 - Funciona en computador, tablet y teléfono, en español o en inglés, con tema claro u oscuro.
 
 ## Contenido
@@ -22,7 +21,7 @@ estilo de Plane o Jira, sin copiar código de ninguno). Proyecto de prácticas u
 10. [Responsive y accesibilidad](#responsive-y-accesibilidad)
 11. [Seguridad](#seguridad)
 12. [Pruebas](#pruebas)
-13. [Docker y despliegue](#docker-y-despliegue)
+13. [Docker](#docker)
 14. [Convenciones](#convenciones)
 
 ## Qué hace
@@ -265,11 +264,10 @@ Son **939 pruebas** con Vitest y Testing Library, junto al código que prueban (
 `src/test/setup.js` prepara jsdom y simula lo que no existe en el entorno de pruebas (por ejemplo, la conexión de
 tiempo real).
 
-## Docker y despliegue
+## Docker
 
 **El `Dockerfile`:**
-- construye la app con Node 22 bajo la subruta `BASE_PATH=/taskflow` (`VITE_API_URL=/taskflow/api/v1`): la raíz del
-  dominio es de otra página;
+- construye la app con Node 22 bajo la subruta `BASE_PATH=/taskflow` (`VITE_API_URL=/taskflow/api/v1`);
 - la sirve con **nginx 1.27 sin privilegios** en el puerto **5446**, en `/taskflow/` (`/taskflow` sin barra redirige;
   fuera de la subruta responde 404).
 
@@ -289,10 +287,8 @@ docker build -t taskflow-frontend .
 docker run -p 5446:5446 -e BACKEND_URL=http://<api>:8080 taskflow-frontend   # abre http://localhost:5446/taskflow
 ```
 
-**En Dokploy** este contenedor es el único con dominio (`dev.inmero.co`, path `/taskflow` sin quitarlo, puerto 5446),
-y la API queda interna. Los
-pasos completos están en
-[`DESPLIEGUE.md`](https://github.com/Server-IA/Task_backend/blob/main/DESPLIEGUE.md) del backend.
+Este contenedor es el único que se expone (puerto 5446) y la API queda interna. Si va detrás de un proxy inverso, el
+proxy tiene que mandarle la ruta completa (`/taskflow/...`, sin quitar la subruta).
 
 ## Convenciones
 

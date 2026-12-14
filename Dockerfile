@@ -1,5 +1,5 @@
-# Imagen del frontend de TaskFlow (para Dokploy): compila la app con Vite y la sirve con nginx (sin privilegios) en el
-# puerto 5446, bajo la subruta BASE_PATH (/taskflow: la raíz del dominio es de otra página). nginx también reenvía
+# Imagen del frontend de TaskFlow: compila la app con Vite y la sirve con nginx (sin privilegios) en el
+# puerto 5446, bajo la subruta BASE_PATH (/taskflow). nginx también reenvía
 # BASE_PATH/api al backend, así la app y la API van en el mismo dominio (sin CORS).
 # BASE_PATH empieza con / y no termina en /; tiene que ser la misma SERVER_CONTEXT_PATH del backend.
 ARG BASE_PATH=/taskflow
@@ -18,7 +18,7 @@ RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 ARG BASE_PATH
-# Dónde está el backend dentro de la red de Dokploy: el nombre interno de su servicio y su puerto (ver DESPLIEGUE.md)
+# Dónde está el backend dentro de la red interna: el nombre de su servicio y su puerto
 ENV BACKEND_URL=http://taskflow-backend:8080 \
     BASE_PATH=$BASE_PATH
 # La imagen convierte las plantillas de templates/ en la configuración al arrancar, cambiando ${BACKEND_URL} y ${BASE_PATH}
