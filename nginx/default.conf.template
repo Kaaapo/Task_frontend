@@ -1,8 +1,8 @@
 # Plantilla de nginx de la imagen (ver Dockerfile): al arrancar, ${BACKEND_URL} y ${BASE_PATH} (/taskflow) se cambian
-# por su valor. Las demás variables de nginx ($uri, $host…) quedan como están. La app y la API viven bajo BASE_PATH: la
-# raíz del dominio es de otra página, y Dokploy (Traefik) solo manda aquí lo que empieza por BASE_PATH, sin quitarlo.
+# por su valor. Las demás variables de nginx ($uri, $host…) quedan como están. La app y la API viven bajo BASE_PATH: el
+# proxy que esté delante tiene que mandar aquí la ruta completa, sin quitar BASE_PATH.
 
-# Detrás de Dokploy, Traefik dice si la petición llegó por HTTPS; si no lo dice, vale lo de esta conexión
+# Detrás de un proxy inverso, el proxy dice si la petición llegó por HTTPS; si no lo dice, vale lo de esta conexión
 map $http_x_forwarded_proto $forwarded_proto {
     default $http_x_forwarded_proto;
     ''      $scheme;
@@ -14,7 +14,7 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
-    # Detrás de Dokploy/Traefik (HTTPS en el proxy) una redirección absoluta saldría como http://host:5446/…
+    # Detrás de un proxy inverso (HTTPS en el proxy) una redirección absoluta saldría como http://host:5446/…
     absolute_redirect off;
     server_tokens off;
 
